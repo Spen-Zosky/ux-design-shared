@@ -6,9 +6,9 @@ import { cn } from '../lib/cn';
 /**
  * HeuresysWordmark — canonical brand wordmark.
  *
- * Spec (Heuresys Brand Identity, L25 + L27):
+ * Spec (Heuresys Brand Identity, L25 + L27; file ufficiale `src/assets/brand/legacy/heuresys-wordmark.svg`):
  * - Lowercase "heuresys" (8 lettere)
- * - "y" highlighted in `var(--accent)`
+ * - "y" highlighted in purple, same weight as the body (700) in every variant
  * - Body color depends on variant:
  *   • default: Inter 700, body in `var(--ink)` (μ-architect header)
  *   • brand:   Exo 2 700, body in `var(--brand-blue)` (login-aurora hero, marketing surfaces)
@@ -107,8 +107,10 @@ export function HeuresysWordmark({
   const { fontSize, letterSpacing } = resolveSize(size);
   const variantStyle = VARIANT_STYLES[variant];
 
-  // y emphasis weight: 500 (lighter than body 700) on default+relative; same 700 on brand variant
-  const yWeight = variant === 'brand' ? 700 : 500;
+  // La «y» ha lo stesso peso del corpo (700) in ogni variante, come nel file ufficiale del kit di
+  // marca (`heuresys-wordmark.svg`, L25: «same weight as body, color is the only differentiator»).
+  // Fino alla 1.7.2 default e relative la disegnavano a 500: rilievo di Enzo del 2026-12-13.
+  const yWeight = 700;
 
   /**
    * `role="img"` su tutto tranne che su un'intestazione.

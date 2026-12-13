@@ -100,4 +100,15 @@ describe('<HeuresysWordmark />', () => {
     // Accent "y" is the hardcoded canonical brand purple (theme-independent).
     expect(y.style.color).toBe(BRAND_PURPLE_RGB);
   });
+
+  it('the "y" has the body weight (700) in every variant, as in the official brand file', () => {
+    for (const variant of ['default', 'brand', 'relative'] as const) {
+      const { container, unmount } = render(<HeuresysWordmark variant={variant} />);
+      const root = container.firstElementChild as HTMLElement;
+      const y = container.querySelector('.wm-y') as HTMLElement;
+      expect(root.style.fontWeight).toBe('700');
+      expect(y.style.fontWeight).toBe('700');
+      unmount();
+    }
+  });
 });

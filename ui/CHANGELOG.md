@@ -5,6 +5,13 @@ la libreria**, non cosa è stato toccato dentro.
 
 ---
 
+## 1.7.3 — 2026-12-13
+
+**La «y» del logo è in grassetto in ogni variante.** `HeuresysWordmark` disegnava la «y» a peso 500 nelle varianti `default` e `relative`, e a 700 solo in `brand`. Il file ufficiale del kit di marca (`src/assets/brand/legacy/heuresys-wordmark.svg`, regola L25) la vuole allo stesso peso del corpo, con il solo colore a distinguerla. Rilievo di Enzo del 2026-12-13: «quello giusto ha anche la y in grassetto». Ora la «y» è a 700 in tutte le varianti.
+
+- Nessuna prop cambia; chi usava `variant="brand"` non vede differenze.
+- Prova nuova in `wordmark.test.tsx`: corpo e «y» a 700 nelle tre varianti (rossa sulla 1.7.2, verde qui).
+
 ## 1.7.2 — 2026-11-24
 
 **La tavolozza scelta non rompe più i colori in tema chiaro.** `applyPalette` scriveva su `<html>` le variabili `--palette-1..4` come terne HSL nude («222 80% 50%»), mentre il foglio di stile le dà in esadecimale. In tema scuro vinceva `.dark … !important` e non si notava; in chiaro restava la terna, che non è un colore: `bg-palette-*`, `text-palette-*` e ogni `var(--palette-*)` diventavano trasparenti, e i grafici disegnati su canvas (ECharts) neri. Ora `applyPalette` scrive esadecimali `#RRGGBB`, la stessa forma del foglio di stile, in entrambi i temi.
